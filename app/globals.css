@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+body {
+  background: #fffbf5;
+  color: #4b2631;
+  font-family: Arial, sans-serif;
+}
+
+a:hover, a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
