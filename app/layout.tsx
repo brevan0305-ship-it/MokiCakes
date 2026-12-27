@@ -11,27 +11,33 @@ const links = [
   ["/contact", "Contact"],
 ];
 
+function Brand() {
+  return <Link href="/" className="wordmark">Moki <em>Cakes</em></Link>;
+}
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body className="flex min-h-dvh flex-col">
-        <header className="border-b border-rose-100">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-5 py-6 md:flex-row">
-            <Link href="/" className="font-serif text-3xl font-bold tracking-tight">
-              Moki Cakes
-            </Link>
-            <nav aria-label="Main" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm sm:gap-x-8">
+        <header className="border-b border-petal/60">
+          <div className="shell flex flex-col items-center justify-between gap-3 py-stack md:flex-row">
+            <Brand />
+            <nav aria-label="Main" className="flex flex-wrap items-center justify-center gap-x-4 text-sm md:gap-x-9">
               {links.map(([href, label]) => (
-                <Link key={href} href={href}>{label}</Link>
+                <Link key={href} href={href} className="py-3 hover:underline underline-offset-8">
+                  {label}
+                </Link>
               ))}
             </nav>
           </div>
         </header>
-        <main className="grid flex-1 place-items-center px-6 py-20 text-center">
-          <div className="max-w-2xl">{children}</div>
-        </main>
-        <footer className="border-t border-rose-100 py-6 text-center text-sm">
-          © {new Date().getFullYear()} Moki Cakes
+        <main className="shell grid flex-1 items-center py-section">{children}</main>
+        <footer className="bg-blush">
+          <div className="shell flex flex-col items-center justify-between gap-4 py-8 text-sm sm:flex-row">
+            <Brand />
+            <small className="text-sm text-muted">© {new Date().getFullYear()} Moki Cakes</small>
+            <Link href="/contact" className="text-berry underline underline-offset-4">Get in touch</Link>
+          </div>
         </footer>
       </body>
     </html>
